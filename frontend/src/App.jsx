@@ -36,6 +36,7 @@ function App() {
   });
 
   useEffect(() => {
+    document.documentElement.dataset.theme = theme;
     window.localStorage.setItem("post-draft-theme", theme);
 
     const themeColor = document.querySelector(
@@ -117,7 +118,7 @@ function App() {
   };
 
   return (
-    <div className="app-shell" data-theme={theme}>
+    <div className="app-shell">
       <header className="site-header">
         <a
           className="wordmark"
@@ -244,13 +245,6 @@ function App() {
               {result.draft}
             </div>
 
-            {result.approved && (
-              <p className="review-note">
-                <span>Review approved</span>
-                Your post passed the review.
-              </p>
-            )}
-
             {!result.approved && result.feedback && (
               <p className="review-note">
                 <span>One thing to revisit</span>
@@ -284,9 +278,6 @@ function App() {
               </button>
             </div>
 
-            <p className="form-hint">
-              Review attempts: {result.attempts}/5
-            </p>
           </section>
         )}
       </main>

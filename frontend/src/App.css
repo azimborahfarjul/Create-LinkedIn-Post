@@ -4,34 +4,10 @@
 
 .app-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--page);
   color: var(--ink);
   transition: background-color 180ms ease, color 180ms ease;
-}
-
-.app-shell[data-theme="dark"] {
-  color-scheme: dark;
-  --page: #191b1a;
-  --ink: #eeefeb;
-  --muted: #a1a69f;
-  --paper: #222523;
-  --line: #393d39;
-  --field: #1b1e1c;
-  --field-border: #484d48;
-  --field-placeholder: #8e958e;
-  --blue: #34749d;
-  --blue-dark: #285e80;
-  --focus: #7fb5d7;
-  --error: #f0a29b;
-  --review-background: #342f25;
-  --review-border: #c18d4c;
-  --review-ink: #e0d4c0;
-  --review-label: #e1bd84;
-  --body-ink: #e1e3de;
-  --hover: #292d2a;
-  --switch-track: #191b1a;
-  --switch-border: #414641;
-  --active-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 .site-header {
@@ -295,7 +271,7 @@ button:disabled {
 }
 
 .retry-button {
-  color: #4f514e;
+  color: var(--ink);
   border: 1px solid var(--line);
   background: transparent;
 }

@@ -2,8 +2,9 @@
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  color: #292a27;
-  background: #f6f5f1;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--page);
 
   --page: #f6f5f1;
   --ink: #292a27;
@@ -21,6 +22,34 @@
   --review-border: #c18d4c;
   --review-ink: #5d5548;
   --review-label: #795b32;
+  --body-ink: #33332f;
+  --hover: #f7f5ef;
+  --switch-track: #eeece6;
+  --active-shadow: 0 1px 2px rgba(48, 42, 32, 0.1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #191b1a;
+  --ink: #eeefeb;
+  --muted: #a1a69f;
+  --paper: #222523;
+  --line: #393d39;
+  --field: #1b1e1c;
+  --field-border: #484d48;
+  --field-placeholder: #8e958e;
+  --blue: #34749d;
+  --blue-dark: #285e80;
+  --focus: #7fb5d7;
+  --error: #f0a29b;
+  --review-background: #342f25;
+  --review-border: #c18d4c;
+  --review-ink: #e0d4c0;
+  --review-label: #e1bd84;
+  --body-ink: #e1e3de;
+  --hover: #292d2a;
+  --switch-track: #191b1a;
+  --active-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 * {
