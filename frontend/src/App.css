@@ -1,0 +1,357 @@
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.app-shell[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #191b1a;
+  --ink: #eeefeb;
+  --muted: #a1a69f;
+  --paper: #222523;
+  --line: #393d39;
+  --field: #1b1e1c;
+  --field-border: #484d48;
+  --field-placeholder: #8e958e;
+  --blue: #34749d;
+  --blue-dark: #285e80;
+  --focus: #7fb5d7;
+  --error: #f0a29b;
+  --review-background: #342f25;
+  --review-border: #c18d4c;
+  --review-ink: #e0d4c0;
+  --review-label: #e1bd84;
+  --body-ink: #e1e3de;
+  --hover: #292d2a;
+  --switch-track: #191b1a;
+  --switch-border: #414641;
+  --active-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.site-header {
+  height: 72px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.wordmark span {
+  color: var(--blue);
+}
+
+.theme-switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--switch-track, #eeece6);
+}
+
+.theme-option {
+  min-height: 31px;
+  padding: 0 9px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.theme-option:hover {
+  color: var(--ink);
+}
+
+.theme-option.active {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--active-shadow, 0 1px 2px rgba(48, 42, 32, 0.1));
+}
+
+.main-content {
+  width: min(680px, calc(100% - 40px));
+  margin: 76px auto 100px;
+}
+
+.intro {
+  margin-bottom: 34px;
+}
+
+.eyebrow {
+  margin: 0 0 13px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 7vw, 52px);
+  font-weight: 500;
+  letter-spacing: -1.9px;
+  line-height: 1.12;
+}
+
+.intro-copy {
+  max-width: 550px;
+  margin: 15px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.writing-card,
+.result-card {
+  padding: 25px 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 8px 28px rgba(48, 42, 32, 0.035);
+}
+
+.writing-card label {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.topic-input {
+  display: block;
+  width: 100%;
+  min-height: 145px;
+  margin-top: 13px;
+  padding: 15px 16px;
+  resize: vertical;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  outline: none;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.topic-input::placeholder {
+  color: var(--field-placeholder);
+}
+
+.topic-input:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 15%, transparent);
+}
+
+.topic-input:disabled {
+  opacity: 0.7;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.form-hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 41px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.generate-button,
+.copy-button {
+  color: #fff;
+  background: var(--blue);
+}
+
+.generate-button:hover:not(:disabled),
+.copy-button:hover {
+  background: var(--blue-dark);
+}
+
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 15px;
+  color: var(--error);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.error-message svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.writing-note {
+  margin: 18px 2px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.result-card {
+  margin-top: 24px;
+}
+
+.result-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.result-heading h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+}
+
+.result-heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.post-content {
+  padding: 21px 0;
+  color: var(--body-ink, #33332f);
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.review-note {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 19px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--review-border);
+  background: var(--review-background);
+  color: var(--review-ink);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.review-note span {
+  color: var(--review-label);
+  font-weight: 700;
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.retry-button {
+  color: #4f514e;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.retry-button:hover:not(:disabled) {
+  border-color: var(--muted);
+  background: var(--hover, #f7f5ef);
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    height: 62px;
+    padding: 0 20px;
+  }
+
+  .theme-option {
+    padding: 0 8px;
+  }
+
+  .main-content {
+    margin-top: 48px;
+  }
+
+  .intro {
+    margin-bottom: 25px;
+  }
+
+  .intro-copy {
+    font-size: 15px;
+  }
+
+  .writing-card,
+  .result-card {
+    padding: 19px;
+  }
+
+  .form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .generate-button {
+    width: 100%;
+  }
+
+  .result-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
